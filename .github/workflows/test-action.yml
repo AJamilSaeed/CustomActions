@@ -13,7 +13,7 @@ jobs:
       - id: greet
         uses: ./
         with:
-          who-to-greet: Mona
+          who-to-greet: Hello
       - name: Verify output
         env:
           GREETED_AT: ${{ steps.greet.outputs.time }}
