@@ -1,0 +1,20 @@
+name: Test custom action
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: greet
+        uses: ./
+        with:
+          who-to-greet: Mona
+      - name: Verify output
+        env:
+          GREETED_AT: ${{ steps.greet.outputs.time }}
+        run: test -n "$GREETED_AT"

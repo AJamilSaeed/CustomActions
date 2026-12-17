@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "ncc build index.js -o dist"
   },
   "repository": {
     "type": "git",
@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/AJamilSaeed/CustomActions/issues"
   },
-  "homepage": "https://github.com/AJamilSaeed/CustomActions#readme"
+  "homepage": "https://github.com/AJamilSaeed/CustomActions#readme",
+  "dependencies": {
+    "@actions/core": "^1.11.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.45.1"
+  }
 }
